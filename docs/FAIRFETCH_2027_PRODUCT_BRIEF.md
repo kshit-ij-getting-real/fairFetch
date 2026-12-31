@@ -20,4 +20,4 @@ Start with specialist commercial, consumer and investment research used by enter
 Take a fee on licensed retrieval. Test willingness to pay and provider economics before settling on a take rate. Demo credits do not establish a commercial price.
 
 ## Brand
-Warm paper #F5F5ED, dark ink #143A35, green #14785F, lime #D9EE9A. Use editorial, direct typography, subtle borders, product-centric visuals. Main message: Give AI access to knowledge worth paying for.
+White, navy #092D63, blue #0460A9 and orange #FF5918. Specialist research for AI agents.
