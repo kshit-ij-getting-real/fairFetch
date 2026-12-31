@@ -1,3 +1,4 @@
+import {profiles} from './profiles';
 import {score} from './discovery';
 // Fictional research samples for a working sandbox. No third-party reports or real licences.
 export type Category = 'Consumer & retail' | 'Energy & industry' | 'Investment research';
@@ -11,8 +12,8 @@ export const listings: Listing[] = [
  {id:'investment-02',title:'Supplier concentration and market structure',provider:'Capital Notes',category:'Investment research',description:'Illustrative research on evaluating bargaining power, switching costs and fragmented supply.',tags:['investment','market structure','supplier','competition','strategy','moat'],price:3,page:11,section:'Switching and substitution',excerpt:'In this fictional framework, supplier concentration matters when substitutes are weak or switching requires material integration costs. The analyst should compare customer alternatives, contract expiry and the share of procurement spend exposed to each supplier.',date:'2026-10-28'}
 ];
 export const DEMO_KEY='ff_marketplace_demo';
-export function matches(q:string,l:Listing){return score(q,[l.title,l.category,l.provider,l.description,l.tags.join(' '),l.section,l.excerpt])}
+export function matches(q:string,l:Listing){return score(q,[l.title,l.category,l.provider,l.description,l.tags.join(' '),l.section,l.excerpt,...profiles[l.id]])}
 export function searchCatalog(q:string,category:string){return listings.filter(l=>category==='All'||l.category===category).map(l=>({l,score:matches(q,l)})).filter(x=>!q.trim()||x.score>0).sort((a,b)=>b.score-a.score).map(({l})=>publicListing(l));}
-export function publicListing(l:Listing){const {excerpt,...metadata}=l;return {...metadata,licence:'Answer only',retentionDays:30,quoteLimit:600,synthetic:true};}
+export function publicListing(l:Listing){const {excerpt,...metadata}=l;const [scope,method,sources,limit]=profiles[l.id];return {...metadata,scope,method,sources,limit,licence:'Answer only',retentionDays:30,quoteLimit:600,synthetic:true};}
 export type PublicListing=ReturnType<typeof publicListing>;
 export type Receipt={id:string;document_id:string;answer:string;citation:{title:string;provider:string;page:number;section:string};credits:number;providerCredits:number;platformCredits:number;licence:string;synthetic:true};
