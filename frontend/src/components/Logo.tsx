@@ -25,14 +25,14 @@ export const Logo: React.FC<LogoProps> = ({ size = 32 }) => {
         cx="60"
         cy="60"
         r="52"
-        fill="#020617"
+        fill="#143a35"
         stroke="#FFFFFF"
         strokeWidth={6}
       />
 
       <g clipPath="url(#faircrawl-clip)">
         {/* Base dark circle */}
-        <circle cx="60" cy="60" r="52" fill="#0F172A" />
+        <circle cx="60" cy="60" r="52" fill="#143a35" />
 
         {/* Blue area above zig-zag */}
         <path
@@ -48,7 +48,7 @@ export const Logo: React.FC<LogoProps> = ({ size = 32 }) => {
             L8 64
             Z
           "
-          fill="#2563EB"
+          fill="#14785f"
         />
 
         {/* White zig-zag line (same lower edge as blue area) */}
